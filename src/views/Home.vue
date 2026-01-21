@@ -1,10 +1,6 @@
 <template>
   <div class="home">
     <h1>{{ title }}</h1>
-
-    <p>Broj posjeta: {{ counter }}</p>
-    <button @click="increaseCounter">Povećaj</button>
-
     <AddTask @add-task="handleAddTask" />
 
     <h2>Lista zadataka (gotovih: {{ completedTasks }})</h2>
@@ -15,45 +11,47 @@
 </template>
 
 <script>
+import { ref, computed, onMounted } from 'vue'
+import { useTasksStore } from '../stores/tasks.js'
 import AddTask from '../components/AddTask.vue'
 import TaskItem from '../components/TaskItem.vue'
 
 export default {
   name: 'HomeView',
   components: { AddTask, TaskItem },
-  data() {
+
+  setup() {
+    const title = ref('Mini To-Do aplikacija')
+
+    const tasksStore = useTasksStore()
+
+    onMounted(() => {
+      tasksStore.fetchTasks()
+    })
+
+    const tasks = computed(() => tasksStore.tasks)
+    const completedTasks = computed(() => tasksStore.completedTasks)
+
+    const handleAddTask = (newTitle) => tasksStore.addTask(newTitle)
+    const handleToggle = (id) => tasksStore.toggleTask(id)
+
     return {
-      title: 'Mini To-Do aplikacija',
-      counter: 0,
-      tasks: [
-        { id: 1, title: 'Prvi zadatak', done: false },
-        { id: 2, title: 'Drugi zadatak', done: true },
-      ],
+      title,
+      tasks,
+      completedTasks,
+      handleAddTask,
+      handleToggle,
     }
-  },
-  methods: {
-    increaseCounter() {
-      this.counter++
-    },
-
-    handleAddTask(newTitle) {
-      const newTask = {
-        id: this.tasks.length + 1,
-        title: newTitle,
-        done: false,
-      }
-      this.tasks.push(newTask)
-    },
-
-    handleToggle(id) {
-      const task = this.tasks.find((t) => t.id === id)
-      if (task) task.done = !task.done
-    },
-  },
-  computed: {
-    completedTasks() {
-      return this.tasks.filter((t) => t.done).length
-    },
   },
 }
 </script>
+
+<style scoped>
+.home {
+  padding: 20px;
+}
+
+button {
+  margin-bottom: 10px;
+}
+</style>
