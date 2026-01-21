@@ -48,10 +48,29 @@ export default {
 
 <style scoped>
 .home {
-  padding: 20px;
+  background: white;
+  padding: 24px;
+  max-width: 650px;
+  margin: 30px auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  margin-top: 0;
 }
 
 button {
-  margin-bottom: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #42b983;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
 }
 </style>

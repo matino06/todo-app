@@ -27,11 +27,28 @@ export default {
 
 <style scoped>
 .add-task {
-  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
 }
 
 input {
-  padding: 5px;
-  margin-right: 5px;
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: #42b983;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
 }
 </style>
