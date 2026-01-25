@@ -19,7 +19,7 @@ export default {
     addTask() {
       if (!this.taskTitle) return
       this.$emit('add-task', this.taskTitle)
-      this.taskTitle = ''
+      this.taskTitle = ref('')
     },
   },
 }
